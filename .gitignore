@@ -1,0 +1,8 @@
+# Configurações pessoais (Wi-Fi, token do bot, chat) — nunca enviar
+secrets.h
+senhas.txt
+
+# Arquivos locais
+.arquivo/
+git-simples
+build/

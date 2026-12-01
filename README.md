@@ -1,0 +1,171 @@
+# Esp-32 S3 - Teclado
+
+**A USB keyboard you type on from Telegram: the ESP32-S3 plugs into the computer and types what you send to a bot.**
+**Um teclado USB que você usa pelo Telegram: o ESP32-S3 fica ligado no computador e digita o que você manda para um bot.**
+
+🇺🇸 [English](#english) · 🇧🇷 [Português](#português)
+
+---
+
+## English
+
+### What it is
+
+An **ESP32-S3** connected to a computer's USB port shows up as an ordinary **keyboard**. It joins
+your Wi-Fi and listens to a **Telegram bot**: every message you send to the bot is typed on the
+computer.
+
+It is useful when the computer is not reachable over the network yet, or has no remote access at
+all: you can type in a text console, switch terminals, log in or restart it from your phone,
+anywhere. To the computer it is just a keyboard, so it needs no software or driver.
+
+The bot messages are in **Brazilian Portuguese**.
+
+### ✨ Features
+
+- **Types any text**, including Portuguese accents (á, ã, ç…) in the ABNT2 layout.
+- **Special keys**: Enter, Backspace, **Ctrl+Alt+F1…F7** (switch terminals) and **Ctrl+Alt+Del**.
+- **Sequences**: several commands in one message, separated by `;`.
+- **US or ABNT2 layout**, switchable at any time with `/us` and `/br`.
+- **Only your chat** can control the keyboard; anyone else gets "unauthorized".
+- **Ignores old messages**: what you sent while the keyboard was offline is never typed later
+  by surprise.
+- **Verified TLS** connection to Telegram (the bot certificate is checked).
+- **Recovers on its own**: reconnects to the Wi-Fi and restarts if it hangs (watchdog).
+
+### 💬 Commands
+
+| Message | What it does |
+|---|---|
+| `/start` | Shows the help |
+| `/seq echo text; enter` | Runs a sequence: types `text` and presses Enter |
+| `/t1` … `/t7` | Ctrl+Alt+F1 … F7 |
+| `/r` | Ctrl+Alt+Del |
+| `/us` · `/br` | US or ABNT2 (Brazilian) layout |
+| `enter` · `backspace` | Presses that key |
+| one character (`a`, `7`, `ç`…) | Types that character |
+
+Inside `/seq`, write `\;` to type a semicolon.
+
+**Which layout?** It must match the keyboard layout set **on the computer**. On many Linux systems
+the console before login uses the US layout and the desktop uses ABNT2; switch with `/us` and
+`/br` as needed. Characters like `|`, `/`, `?` and accents depend on it.
+
+### 🔧 What you need
+
+- An **ESP32-S3** board with native USB (e.g. ESP32-S3 DevKitC), connected through its **USB**
+  port (not the UART one).
+- **Arduino IDE** with the **esp32** boards package (3.x) and the libraries
+  **UniversalTelegramBot** and **ArduinoJson**.
+- A Telegram bot: talk to [@BotFather](https://t.me/BotFather), send `/newbot` and copy the token.
+- Your chat ID: send any message to [@userinfobot](https://t.me/userinfobot).
+
+### 📥 Installing
+
+1. Copy `secrets.example.h` to **`secrets.h`** and fill in the Wi-Fi, the bot token and your
+   chat ID. `secrets.h` is in `.gitignore`, so it is never committed.
+2. In the Arduino IDE: **Tools → Board → ESP32S3 Dev Module** and
+   **Tools → USB Mode → USB-OTG (TinyUSB)**.
+3. Upload, plug the board into the computer and send `/start` to your bot.
+
+> [!WARNING]
+> Everything you type goes through Telegram and stays in the chat history. If you send
+> passwords, delete those messages afterwards, and never share your bot token.
+
+> [!NOTE]
+> Tested only with an ESP32-S3 DevKit on **Debian** computers.
+
+### ☕ Support the project
+
+If this project helped you, consider buying me a coffee:
+
+<a href="https://buymeacoffee.com/alexandreafz"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="60" width="217"></a>
+
+**Author:** Alexandre Ferreira — [github.com/alexandreafz/alexandreafz](https://github.com/alexandreafz/alexandreafz)
+
+**License:** [MIT](LICENSE). Uses [UniversalTelegramBot](https://github.com/witnessmenow/Universal-Arduino-Telegram-Bot)
+(MIT). Not affiliated with or endorsed by Telegram.
+
+---
+
+## Português
+
+### O que é
+
+Um **ESP32-S3** ligado na porta USB de um computador aparece para ele como um **teclado** comum.
+Ele se conecta ao seu Wi-Fi e escuta um **bot do Telegram**: cada mensagem que você manda para o
+bot é digitada no computador.
+
+Serve para quando o computador ainda não está acessível pela rede, ou não tem acesso remoto
+nenhum: dá para digitar no console de texto, trocar de terminal, fazer login ou reiniciar a
+máquina pelo celular, de qualquer lugar. Para o computador é só um teclado, então não precisa de
+programa nem driver.
+
+As mensagens do bot são em **português do Brasil**.
+
+### ✨ O que ele faz
+
+- **Digita qualquer texto**, inclusive acentos (á, ã, ç…) no layout ABNT2.
+- **Teclas especiais**: Enter, Backspace, **Ctrl+Alt+F1…F7** (trocar de terminal) e
+  **Ctrl+Alt+Del**.
+- **Sequências**: vários comandos numa mensagem só, separados por `;`.
+- **Layout americano ou ABNT2**, trocado a qualquer momento com `/us` e `/br`.
+- **Só o seu chat** controla o teclado; qualquer outra pessoa recebe "acesso não autorizado".
+- **Ignora mensagens antigas**: o que você mandou com o teclado desligado nunca é digitado depois
+  de surpresa.
+- Conexão **TLS verificada** com o Telegram (o certificado é conferido).
+- **Se recupera sozinho**: reconecta ao Wi-Fi e reinicia se travar (watchdog).
+
+### 💬 Comandos
+
+| Mensagem | O que faz |
+|---|---|
+| `/start` | Mostra a ajuda |
+| `/seq echo texto; enter` | Executa uma sequência: digita `texto` e aperta Enter |
+| `/t1` … `/t7` | Ctrl+Alt+F1 … F7 |
+| `/r` | Ctrl+Alt+Del |
+| `/us` · `/br` | Layout americano ou ABNT2 |
+| `enter` · `backspace` | Aperta essa tecla |
+| um caractere (`a`, `7`, `ç`…) | Digita esse caractere |
+
+Dentro do `/seq`, escreva `\;` para digitar um ponto e vírgula.
+
+**Qual layout?** Ele tem que ser igual ao layout de teclado configurado **no computador**. Em
+muitos Linux o console antes do login usa o americano e a área de trabalho usa o ABNT2; troque
+com `/us` e `/br` quando precisar. Caracteres como `|`, `/`, `?` e os acentos dependem disso.
+
+### 🔧 O que você precisa
+
+- Uma placa **ESP32-S3** com USB nativo (ex.: ESP32-S3 DevKitC), ligada pela porta **USB** (não
+  pela UART).
+- **Arduino IDE** com o pacote de placas **esp32** (3.x) e as bibliotecas
+  **UniversalTelegramBot** e **ArduinoJson**.
+- Um bot do Telegram: converse com o [@BotFather](https://t.me/BotFather), mande `/newbot` e
+  copie o token.
+- O ID do seu chat: mande qualquer mensagem para o [@userinfobot](https://t.me/userinfobot).
+
+### 📥 Instalação
+
+1. Copie `secrets.example.h` para **`secrets.h`** e preencha o Wi-Fi, o token do bot e o ID do
+   seu chat. O `secrets.h` está no `.gitignore`, então nunca vai para o git.
+2. Na Arduino IDE: **Ferramentas → Placa → ESP32S3 Dev Module** e
+   **Ferramentas → USB Mode → USB-OTG (TinyUSB)**.
+3. Grave, ligue a placa no computador e mande `/start` para o seu bot.
+
+> [!WARNING]
+> Tudo o que você digita passa pelo Telegram e fica no histórico da conversa. Se mandar senhas,
+> apague essas mensagens depois, e nunca compartilhe o token do seu bot.
+
+> [!NOTE]
+> Testado apenas com um ESP32-S3 DevKit em computadores com **Debian**.
+
+### ☕ Apoie o projeto
+
+Se este projeto foi útil para você, considere me pagar um café:
+
+<a href="https://buymeacoffee.com/alexandreafz"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Me pague um café" height="60" width="217"></a>
+
+**Autor:** Alexandre Ferreira — [github.com/alexandreafz/alexandreafz](https://github.com/alexandreafz/alexandreafz)
+
+**Licença:** [MIT](LICENSE). Usa a [UniversalTelegramBot](https://github.com/witnessmenow/Universal-Arduino-Telegram-Bot)
+(MIT). Não é afiliado nem endossado pelo Telegram.
