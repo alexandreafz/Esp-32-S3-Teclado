@@ -7,6 +7,9 @@
 
 const char* WIFI_SSID     = "nome-da-rede";
 const char* WIFI_PASSWORD = "senha-da-rede";
+// Use um bot exclusivo para o teclado (crie com /newbot no @BotFather). Se outra placa ou
+// programa usar o mesmo token, ela pega mensagens do teclado e elas se perdem.
+// Use a bot just for the keyboard: another board or program on the same token steals its messages.
 const char* BOT_TOKEN     = "123456789:token-do-BotFather";
 const char* CHAT_ID       = "123456789";  // só este chat pode controlar o teclado
 

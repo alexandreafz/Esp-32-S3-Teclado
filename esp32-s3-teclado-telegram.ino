@@ -25,6 +25,8 @@ const unsigned long RECONNECT_INTERVAL = 10000;
 const unsigned long BOT_INTERVAL       = 500;
 const uint32_t      WDT_TIMEOUT        = 60000;  // reinicia se o loop travar por 60 s
 const long          MAX_IDADE_MENSAGEM = 120;    // segundos; mensagens mais antigas são ignoradas
+const unsigned long TECLA_PRESSIONADA  = 20;     // tempo com a tecla apertada
+const unsigned long TECLA_INTERVALO    = 20;     // pausa entre uma tecla e a próxima
 
 WiFiClientSecure securedClient;
 UniversalTelegramBot bot(BOT_TOKEN, securedClient);
@@ -68,9 +70,12 @@ void pressKey(uint8_t key) {
   delay(10);
 }
 
+// Aperta e solta com uma pausa entre os dois: rápido demais, o computador pode perder teclas.
 void escreverTecla(uint8_t c) {
-  Keyboard.write(c);
-  delay(10);
+  Keyboard.press(c);
+  delay(TECLA_PRESSIONADA);
+  Keyboard.release(c);
+  delay(TECLA_INTERVALO);
 }
 
 void pressionarComShift(uint8_t key) {
@@ -201,6 +206,19 @@ String nomeLayout() {
 
 void handleStartCommand() {
   String welcome = "🖥️ *Teclado HID Remoto* 🖥️\n\n";
+  welcome += "*Para digitar um texto*, comece a mensagem com echo e um espaço:\n";
+  welcome += "• echo teste - digita teste (sem apertar Enter)\n";
+  welcome += "• /seq echo teste; enter - digita teste e aperta Enter\n";
+  welcome += "• Só teste, sem o echo, não é digitado.\n";
+  welcome += "• O texto vai para a janela que estiver com o cursor no computador.\n";
+  welcome += "• Para acentos (é, ç, ã...), envie /br antes.\n";
+  welcome += "• Cuidado com o corretor do celular: ele pode trocar echo por eco.\n";
+  welcome += "• Depois de digitar, o bot confirma com ✅. Sem confirmação, a mensagem não chegou.\n\n";
+  welcome += "*Bot exclusivo*\n";
+  welcome += "• Este bot do Telegram tem que ser usado só pelo teclado.\n";
+  welcome += "• Se outra placa ou programa usar o mesmo token, ela pega algumas mensagens e o teclado não as recebe (sem ✅ e sem erro).\n";
+  welcome += "• Para outro projeto, crie outro bot com /newbot no @BotFather.\n\n";
+  welcome += "*Comandos*\n";
   welcome += "• /start - Mostra esta ajuda\n";
   welcome += "• /seq cmd1; cmd2 - Executa sequência\n";
   welcome += "• /t1 ... /t7 - Terminal (Ctrl+Alt+F1 ... F7)\n";
@@ -428,7 +446,16 @@ void loop() {
       else {
         String erro;
         if (!processSingleCommand(text, erro)) {
-          enviar("⚠️ " + erro + "\nEnvie /start para ver os comandos.");
+          String dica = "";
+          if (lower.startsWith("eco ")) dica = "\nO corretor trocou echo por eco? Envie: echo texto";
+          enviar("⚠️ " + erro + dica + "\nEnvie /start para ver os comandos.");
+        }
+        else if (lower.startsWith("echo ")) {
+          String digitado = text.substring(5);
+          enviar("✅ Digitado: " + digitado + " (" + String(contarCaracteres(digitado)) + " caractere(s))");
+        }
+        else {
+          enviar("✅ OK: " + text);
         }
       }
       alimentarWatchdog();

@@ -38,6 +38,7 @@ The bot messages are in **Brazilian Portuguese**.
 | Message | What it does |
 |---|---|
 | `/start` | Shows the help |
+| `echo text` | Types `text` (without Enter); the bot replies ✅ when done |
 | `/seq echo text; enter` | Runs a sequence: types `text` and presses Enter |
 | `/t1` … `/t7` | Ctrl+Alt+F1 … F7 |
 | `/r` | Ctrl+Alt+Del |
@@ -45,7 +46,7 @@ The bot messages are in **Brazilian Portuguese**.
 | `enter` · `backspace` | Presses that key |
 | one character (`a`, `7`, `ç`…) | Types that character |
 
-Inside `/seq`, write `\;` to type a semicolon.
+Text without `echo` is not typed. Inside `/seq`, write `\;` to type a semicolon.
 
 **Which layout?** It must match the keyboard layout set **on the computer**. On many Linux systems
 the console before login uses the US layout and the desktop uses ABNT2; switch with `/us` and
@@ -58,6 +59,9 @@ the console before login uses the US layout and the desktop uses ABNT2; switch w
 - **Arduino IDE** with the **esp32** boards package (3.x) and the libraries
   **UniversalTelegramBot** and **ArduinoJson**.
 - A Telegram bot: talk to [@BotFather](https://t.me/BotFather), send `/newbot` and copy the token.
+  **The keyboard needs a bot of its own.** Do not reuse the token of another board or program:
+  Telegram delivers each message only once, to whoever asks first, so the keyboard would
+  sometimes miss messages, with no ✅ and no error.
 - Your chat ID: send any message to [@userinfobot](https://t.me/userinfobot).
 
 ### 📥 Installing
@@ -121,6 +125,7 @@ As mensagens do bot são em **português do Brasil**.
 | Mensagem | O que faz |
 |---|---|
 | `/start` | Mostra a ajuda |
+| `echo texto` | Digita `texto` (sem Enter); o bot confirma com ✅ |
 | `/seq echo texto; enter` | Executa uma sequência: digita `texto` e aperta Enter |
 | `/t1` … `/t7` | Ctrl+Alt+F1 … F7 |
 | `/r` | Ctrl+Alt+Del |
@@ -128,7 +133,7 @@ As mensagens do bot são em **português do Brasil**.
 | `enter` · `backspace` | Aperta essa tecla |
 | um caractere (`a`, `7`, `ç`…) | Digita esse caractere |
 
-Dentro do `/seq`, escreva `\;` para digitar um ponto e vírgula.
+Texto sem o `echo` não é digitado. Dentro do `/seq`, escreva `\;` para digitar um ponto e vírgula.
 
 **Qual layout?** Ele tem que ser igual ao layout de teclado configurado **no computador**. Em
 muitos Linux o console antes do login usa o americano e a área de trabalho usa o ABNT2; troque
@@ -142,6 +147,9 @@ com `/us` e `/br` quando precisar. Caracteres como `|`, `/`, `?` e os acentos de
   **UniversalTelegramBot** e **ArduinoJson**.
 - Um bot do Telegram: converse com o [@BotFather](https://t.me/BotFather), mande `/newbot` e
   copie o token.
+  **O teclado precisa de um bot só para ele.** Não use o token de outra placa ou programa:
+  o Telegram entrega cada mensagem uma vez só, para quem pedir primeiro, e o teclado às vezes
+  ficaria sem a mensagem, sem ✅ e sem erro.
 - O ID do seu chat: mande qualquer mensagem para o [@userinfobot](https://t.me/userinfobot).
 
 ### 📥 Instalação
