@@ -19,7 +19,19 @@ It is useful when the computer is not reachable over the network yet, or has no 
 all: you can type in a text console, switch terminals, log in or restart it from your phone,
 anywhere. To the computer it is just a keyboard, so it needs no software or driver.
 
-The bot messages are in **Brazilian Portuguese**.
+### 🌐 Two versions: English and Portuguese
+
+The code comes in two versions that work exactly the same way. Only the language changes: the bot
+messages, the `/start` help and the code comments. Pick one:
+
+| Version | Folder | Sketch |
+|---|---|---|
+| 🇺🇸 **English** | [`english/esp32-s3-telegram-keyboard/`](english/esp32-s3-telegram-keyboard) | `esp32-s3-telegram-keyboard.ino` |
+| 🇧🇷 Portuguese | repository root | `esp32-s3-teclado-telegram.ino` |
+
+The commands are the same in both (`echo`, `enter`, `/seq`…). Each folder has its own
+`secrets.example.h`: in the English version the settings are named `ABNT2_LAYOUT_AT_BOOT` and
+`PERSONAL_HELP`.
 
 ### ✨ Features
 
@@ -66,8 +78,10 @@ the console before login uses the US layout and the desktop uses ABNT2; switch w
 
 ### 📥 Installing
 
-1. Copy `secrets.example.h` to **`secrets.h`** and fill in the Wi-Fi, the bot token and your
-   chat ID. `secrets.h` is in `.gitignore`, so it is never committed.
+1. Open the folder of the version you chose (for English,
+   `english/esp32-s3-telegram-keyboard/`). Copy its `secrets.example.h` to **`secrets.h`** in
+   the same folder and fill in the Wi-Fi, the bot token and your chat ID. `secrets.h` is in
+   `.gitignore`, so it is never committed.
 2. In the Arduino IDE: **Tools → Board → ESP32S3 Dev Module** and
    **Tools → USB Mode → USB-OTG (TinyUSB)**.
 3. Upload, plug the board into the computer and send `/start` to your bot.
@@ -105,7 +119,19 @@ nenhum: dá para digitar no console de texto, trocar de terminal, fazer login ou
 máquina pelo celular, de qualquer lugar. Para o computador é só um teclado, então não precisa de
 programa nem driver.
 
-As mensagens do bot são em **português do Brasil**.
+### 🌐 Duas versões: português e inglês
+
+O código vem em duas versões, que funcionam exatamente igual. Só muda o idioma: as mensagens do
+bot, a ajuda do `/start` e os comentários do código. Escolha uma:
+
+| Versão | Pasta | Sketch |
+|---|---|---|
+| 🇧🇷 **Português** | raiz do repositório | `esp32-s3-teclado-telegram.ino` |
+| 🇺🇸 Inglês | [`english/esp32-s3-telegram-keyboard/`](english/esp32-s3-telegram-keyboard) | `esp32-s3-telegram-keyboard.ino` |
+
+Os comandos são os mesmos nas duas (`echo`, `enter`, `/seq`…). Cada pasta tem o seu próprio
+`secrets.example.h`: na versão em inglês, as configurações se chamam `ABNT2_LAYOUT_AT_BOOT` e
+`PERSONAL_HELP`.
 
 ### ✨ O que ele faz
 
@@ -154,8 +180,9 @@ com `/us` e `/br` quando precisar. Caracteres como `|`, `/`, `?` e os acentos de
 
 ### 📥 Instalação
 
-1. Copie `secrets.example.h` para **`secrets.h`** e preencha o Wi-Fi, o token do bot e o ID do
-   seu chat. O `secrets.h` está no `.gitignore`, então nunca vai para o git.
+1. Abra a pasta da versão escolhida (para português, a raiz do repositório). Copie o
+   `secrets.example.h` dela para **`secrets.h`** na mesma pasta e preencha o Wi-Fi, o token do
+   bot e o ID do seu chat. O `secrets.h` está no `.gitignore`, então nunca vai para o git.
 2. Na Arduino IDE: **Ferramentas → Placa → ESP32S3 Dev Module** e
    **Ferramentas → USB Mode → USB-OTG (TinyUSB)**.
 3. Grave, ligue a placa no computador e mande `/start` para o seu bot.
