@@ -1,5 +1,7 @@
 // USB keyboard controlled from Telegram — ESP32-S3 (English version)
+// Copyright (c) 2026 Alexandre Ferreira
 // https://github.com/alexandreafz/Esp-32-S3-Teclado
+// MIT License (see the LICENSE file) · SPDX-License-Identifier: MIT
 //
 // To compile: board "ESP32S3 Dev Module", USB Mode "USB-OTG (TinyUSB)".
 // Settings (Wi-Fi, token, chat) go in secrets.h: copy secrets.example.h.

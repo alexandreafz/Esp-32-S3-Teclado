@@ -1,5 +1,7 @@
 // Teclado USB controlado pelo Telegram — ESP32-S3
+// Copyright (c) 2026 Alexandre Ferreira
 // https://github.com/alexandreafz/Esp-32-S3-Teclado
+// Licença MIT (veja o arquivo LICENSE) · SPDX-License-Identifier: MIT
 //
 // Para compilar: placa "ESP32S3 Dev Module", USB Mode "USB-OTG (TinyUSB)".
 // As configurações (Wi-Fi, token, chat) ficam em secrets.h: copie o secrets.example.h.
