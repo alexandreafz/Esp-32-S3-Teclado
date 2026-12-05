@@ -80,10 +80,10 @@ the console before login uses the US layout and the desktop uses ABNT2; switch w
 
 | Part | Link |
 |---|---|
-| ESP32-S3 development board with **two USB-C ports** | [AliExpress](https://s.click.aliexpress.com/e/_c3AbwGkp) |
+| ESP32-S3 **N16R8** development board with **two USB-C ports** | [AliExpress](https://s.click.aliexpress.com/e/_c3AbwGkp) |
 
-The listing has several options: pick one with **two USB-C ports** (one is the keyboard, the other
-is for power and uploading).
+The listing has several options: buy the **N16R8** one, with **two USB-C ports** (one is the
+keyboard, the other is for power and uploading). It is the board this project was tested with.
 
 > [!NOTE]
 > This is an affiliate link: you pay the same price and I get a small commission, which helps
@@ -195,10 +195,10 @@ com `/us` e `/br` quando precisar. Caracteres como `|`, `/`, `?` e os acentos de
 
 | Peça | Link |
 |---|---|
-| Placa ESP32-S3 com **dois conectores USB-C** | [AliExpress](https://s.click.aliexpress.com/e/_c3AbwGkp) |
+| Placa ESP32-S3 **N16R8** com **dois conectores USB-C** | [AliExpress](https://s.click.aliexpress.com/e/_c3AbwGkp) |
 
-O anúncio tem várias opções: escolha uma com **dois conectores USB-C** (um é o teclado, o outro
-serve para energia e gravação).
+O anúncio tem várias opções: compre a **N16R8**, com **dois conectores USB-C** (um é o teclado,
+o outro serve para energia e gravação). É a placa com que o projeto foi testado.
 
 > [!NOTE]
 > Este é um link de afiliado: você paga o mesmo preço e eu recebo uma pequena comissão, que
