@@ -76,6 +76,19 @@ the console before login uses the US layout and the desktop uses ABNT2; switch w
   sometimes miss messages, with no ✅ and no error.
 - Your chat ID: send any message to [@userinfobot](https://t.me/userinfobot).
 
+### 🛒 Where to buy
+
+| Part | Link |
+|---|---|
+| ESP32-S3 development board with **two USB-C ports** | [AliExpress](https://s.click.aliexpress.com/e/_c3AbwGkp) |
+
+The listing has several options: pick one with **two USB-C ports** (one is the keyboard, the other
+is for power and uploading).
+
+> [!NOTE]
+> This is an affiliate link: you pay the same price and I get a small commission, which helps
+> keep the project going.
+
 ### 📥 Installing
 
 1. Open the folder of the version you chose (for English,
@@ -177,6 +190,19 @@ com `/us` e `/br` quando precisar. Caracteres como `|`, `/`, `?` e os acentos de
   o Telegram entrega cada mensagem uma vez só, para quem pedir primeiro, e o teclado às vezes
   ficaria sem a mensagem, sem ✅ e sem erro.
 - O ID do seu chat: mande qualquer mensagem para o [@userinfobot](https://t.me/userinfobot).
+
+### 🛒 Onde comprar
+
+| Peça | Link |
+|---|---|
+| Placa ESP32-S3 com **dois conectores USB-C** | [AliExpress](https://s.click.aliexpress.com/e/_c3AbwGkp) |
+
+O anúncio tem várias opções: escolha uma com **dois conectores USB-C** (um é o teclado, o outro
+serve para energia e gravação).
+
+> [!NOTE]
+> Este é um link de afiliado: você paga o mesmo preço e eu recebo uma pequena comissão, que
+> ajuda a manter o projeto.
 
 ### 📥 Instalação
 
