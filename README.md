@@ -80,10 +80,13 @@ the console before login uses the US layout and the desktop uses ABNT2; switch w
 
 | Part | Link |
 |---|---|
-| ESP32-S3 **N16R8** development board with **two USB-C ports** | [AliExpress](https://s.click.aliexpress.com/e/_c3AbwGkp) |
+| ESP32-S3 development board with **two USB-C ports** | [AliExpress](https://s.click.aliexpress.com/e/_c3AbwGkp) |
 
-The listing has several options: buy the **N16R8** one, with **two USB-C ports** (one is the
-keyboard, the other is for power and uploading). It is the board this project was tested with.
+The listing has several options. Any option with **two USB-C ports** works (one is the
+keyboard, the other is for power and uploading): the program uses about 1 MB and no PSRAM, so
+smaller ones like N8R2 are fine too. I use the **N16R8**, the board this project was tested with.
+Avoid options with **N32** or ending in **V** (e.g. N32R8V): their octal flash needs other upload
+settings.
 
 > [!NOTE]
 > This is an affiliate link: you pay the same price and I get a small commission, which helps
@@ -195,10 +198,13 @@ com `/us` e `/br` quando precisar. Caracteres como `|`, `/`, `?` e os acentos de
 
 | Peça | Link |
 |---|---|
-| Placa ESP32-S3 **N16R8** com **dois conectores USB-C** | [AliExpress](https://s.click.aliexpress.com/e/_c3AbwGkp) |
+| Placa ESP32-S3 com **dois conectores USB-C** | [AliExpress](https://s.click.aliexpress.com/e/_c3AbwGkp) |
 
-O anúncio tem várias opções: compre a **N16R8**, com **dois conectores USB-C** (um é o teclado,
-o outro serve para energia e gravação). É a placa com que o projeto foi testado.
+O anúncio tem várias opções. Qualquer opção com **dois conectores USB-C** serve (um é o teclado,
+o outro serve para energia e gravação): o programa ocupa cerca de 1 MB e não usa PSRAM, então as
+menores, como a N8R2, também funcionam. Eu uso a **N16R8**, a placa com que o projeto foi
+testado. Evite as opções com **N32** ou terminadas em **V** (ex.: N32R8V): a flash octal delas
+precisa de outras configurações de gravação.
 
 > [!NOTE]
 > Este é um link de afiliado: você paga o mesmo preço e eu recebo uma pequena comissão, que
